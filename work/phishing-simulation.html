@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing simulation lab by Haroon Bangash</title><meta name="description" content="Realistic phishing campaigns sent to dummy accounts in a closed lab, and a dashboard that shows who clicked, which lures worked and where the risk sits.">
+<meta property="og:title" content="Phishing simulation lab by Haroon Bangash"><meta property="og:description" content="Realistic phishing campaigns sent to dummy accounts in a closed lab, and a dashboard that shows who clicked, which lures worked and where the risk sits."><meta property="og:type" content="website"><meta property="og:image" content="https://haroonbangash.online/media/phishing-dashboard.webp"><link rel="canonical" href="https://haroonbangash.online/work/phishing-simulation.html"><meta property="og:url" content="https://haroonbangash.online/work/phishing-simulation.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EE"><link rel="icon" href="../media/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="case" style="--a:#6D49B8"><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="me" href="../index.html">Haroon Bangash</a><a href="../index.html#work">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="pill on sm" href="mailto:haroonbangash98@gmail.com">Email me</a></nav>
+
+<main id="main">
+<header class="top">
+  <h1>Phishing simulation lab</h1>
+  <p class="lede">Realistic phishing campaigns, sent only to dummy accounts in a closed lab. A dashboard then shows who clicked, which lures worked and where the risk sits.</p>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>Cybersecurity developer</dd></div>
+    <div><dt>Built with</dt><dd>GoPhish, Flask, Mailpit SMTP, Chart.js, Python</dd></div>
+    <div><dt>Environment</dt><dd>Controlled lab, dummy accounts only</dd></div>
+    <div><dt>Scenarios</dt><dd>Password reset, payroll, HR policy, Teams invite, cloud storage</dd></div>
+  </dl>
+</header>
+
+<div class="poster duo" style="--c1:870fr;--c2:304fr">
+  <button class="shot" type="button" data-view><img src="../media/phishing-dashboard.webp" width="870" height="712" alt="The analytics dashboard: emails sent, open, click-through and submission rates, with engagement and click rates by department and scenario"></button>
+  <button class="shot slim" type="button" data-view><img src="../media/phishing-architecture.webp" width="304" height="844" alt="Architecture of a campaign: GoPhish, a local Mailpit SMTP server, the email client, a training landing page, logging and the Flask dashboard"></button>
+</div>
+
+<dl class="nums">
+  <div><dt>emails sent in the test run</dt><dd>202</dd></div>
+  <div><dt>open rate</dt><dd>15.84%</dd></div>
+  <div><dt>click-through rate</dt><dd>19.80%</dd></div>
+  <div><dt>submission rate</dt><dd>4.95%</dd></div>
+</dl>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Why build it</h2>
+  <div><p>Phishing works on people, not on software. The way to prepare people is practice: realistic emails, somewhere a mistake costs nothing.</p><p>This platform sends those emails, records what each person does with them, and turns the record into something a security team can act on.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Kept ethical</h2>
+  <div><p>Everything runs inside a controlled, isolated lab. The recipients are dummy accounts on test domains, the mail is relayed by a local Mailpit server, and no real data is involved.</p><p>Anyone who interacts with one of the emails is redirected to an educational page that explains what they missed.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">How a campaign flows</h2>
+  <div><ol class="flow">
+      <li style="--m:17%"><b>Campaign</b>GoPhish builds the campaign and sends it.</li>
+      <li style="--m:33%"><b>Relay</b>Mailpit, a local SMTP server, carries the mail.</li>
+      <li style="--m:50%"><b>Inbox</b>The recipient reads it in an ordinary email client.</li>
+      <li style="--m:67%"><b>Landing page</b>A click opens the landing page, and anything submitted there is counted.</li>
+      <li style="--m:83%"><b>Logging</b>An awareness message explains the lure, and the event is recorded.</li>
+      <li style="--m:100%"><b>Dashboard</b>A Flask API feeds the Chart.js dashboard.</li>
+    </ol></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Five lures</h2>
+  <div><ul class="pts"><li>An IT password reset</li><li>A payroll notice</li><li>An HR policy update</li><li>A Teams meeting invite</li><li>A cloud storage alert</li></ul></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">What the dashboard shows</h2>
+  <div><p>Open, click-through and submission rates at the top. Below them, click and submission rates by scenario, click rate by department, a department risk view and a table of repeat offenders, with drill-down reporting.</p><p>The test run sent 202 emails. They produced 32 opens, 40 clicks and 10 submitted forms.</p><button class="shot" type="button" data-view><img src="../media/phishing-risk.webp" width="773" height="303" alt="Department risk as a pie chart beside a table of repeat offenders, all of them dummy accounts" loading="lazy"></button></div>
+</section>
+
+
+</main>
+
+<a class="next" href="superstore.html">Next project<span class="big">Retail sales and profit</span></a>
+<div class="end2"><a href="../index.html">Home</a><a href="mailto:haroonbangash98@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroonbangash/">LinkedIn</a><a href="https://github.com/HaroonBangash">GitHub</a></div>
+<script>window.EXAMPLES=[]</script><script src="../assets/viz.js"></script>
+</body></html>

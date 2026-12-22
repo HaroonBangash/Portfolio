@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventure Works sales by Haroon Bangash</title><meta name="description" content="A bike maker selling in six countries. Seven tables out of thirty, one star schema, and a Power BI report that answers six business questions.">
+<meta property="og:title" content="Adventure Works sales by Haroon Bangash"><meta property="og:description" content="A bike maker selling in six countries. Seven tables out of thirty, one star schema, and a Power BI report that answers six business questions."><meta property="og:type" content="website"><meta property="og:image" content="https://haroonbangash.online/media/earlier-adventure.webp"><link rel="canonical" href="https://haroonbangash.online/work/adventure-works.html"><meta property="og:url" content="https://haroonbangash.online/work/adventure-works.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EE"><link rel="icon" href="../media/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="case" style="--a:#4F7A3C"><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="me" href="../index.html">Haroon Bangash</a><a href="../index.html#work">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="pill on sm" href="mailto:haroonbangash98@gmail.com">Email me</a></nav>
+
+<main id="main">
+<header class="top">
+  <h1>Adventure Works sales</h1>
+  <p class="lede">A bike maker selling in six countries on three continents. Seven tables out of thirty, one star schema, and a report that answers six business questions.</p>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>SQL, data model, DAX and report</dd></div>
+    <div><dt>Built with</dt><dd>SQL Server, Power Query, DAX, Power BI</dd></div>
+    <div><dt>Data</dt><dd>Microsoft’s Adventure Works sample database</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/HaroonBangash/Power-BI-Projects/tree/main/earlier-reports">Earlier reports on GitHub</a></dd></div>
+  </dl>
+</header>
+
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/earlier-adventure.webp" width="1100" height="619" alt="Adventure Works executive summary: total sales, quantity sold and profits, a category summary and return rate by country"></button></div>
+
+<dl class="nums">
+  <div><dt>total sales, January 2015 to June 2017</dt><dd>$24.9M</dd></div>
+  <div><dt>profit</dt><dd>$10M</dd></div>
+  <div><dt>profit margin</dt><dd>41.97%</dd></div>
+  <div><dt>transactions</dt><dd>56,046</dd></div>
+</dl>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">The company</h2>
+  <div><p>Adventure Works makes and sells bikes, bike components, accessories and clothing. It sells in the United States, Canada, France, Germany, the United Kingdom and Australia, through two channels: online and wholesalers.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Six questions</h2>
+  <div><ul class="pts"><li>What is our customer profile?</li><li>How do sales vary by product category, sub-category and region?</li><li>Which product categories are ordered the most?</li><li>Who are our top five customers, and which five products bring in the most sales?</li><li>How do sales and profit vary over time?</li><li>What customer-related factors drive revenue?</li></ul></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">From database to report</h2>
+  <div><ol class="flow">
+      <li style="--m:20%"><b>Restore</b>A backup from Microsoft, restored to SQL Server.</li>
+      <li style="--m:40%"><b>Select</b>Explored all thirty tables and kept the seven the questions needed.</li>
+      <li style="--m:60%"><b>Clean</b>Power Query: fixed data types, split combined columns, dropped unused ones, replaced codes with readable values.</li>
+      <li style="--m:80%"><b>Model</b>Six dimension tables around one fact table.</li>
+      <li style="--m:100%"><b>Measure</b>DAX for profit, margin, last-year sales, year-on-year and year-to-date.</li>
+    </ol></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">What it found</h2>
+  <div><h4 style="margin-top:0!important">Bikes earn it, accessories sell it</h4><p>Bikes bring in $23.6 million of the $24.9 million in sales. But most orders are for accessories: 33,607 of 56,046 transactions.</p><h4>Three kinds of bike carry the business</h4><p>Road, mountain and touring bikes bring in the most sales, in that order.</p><h4>Bike sales are spread across three continents</h4><p>North America $9.1 million, Europe $7.4 million and the Pacific $7.2 million.</p><h4>Who buys</h4><p>Customers in professional occupations, and those with a bachelor’s degree, account for the most sales.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">What I recommended</h2>
+  <div><p>Put production and marketing behind the bikes that earn the most, and pair them with accessories as bundles, since accessories are what people order most often.</p><p>Take what works in the United States and Australia, and try it in the four countries that bring in the least: Canada, France, Germany and the United Kingdom.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Beyond bar charts</h2>
+  <div><p>The report runs to 23 pages. Along the way it uses most of what Power BI offers: seven-day moving averages, month, quarter and year-to-date totals, a month-on-month waterfall, a sales forecast, a decomposition tree, smart narrative, a Q&amp;A visual, bookmarks, radar charts, an animated scatter plot and maps.</p></div>
+</section>
+
+<section class="part" style="padding-bottom:0">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Take a closer look</h2>
+  <p>Select any screen to enlarge it.</p>
+</section>
+<div class="strip" tabindex="0" role="region" aria-label="Screenshots">
+  <button type="button" data-view><img src="../media/adventure-sales.webp" width="1074" height="818" alt="Sales: quantity by age and gender, month-on-month change, and sales to date" loading="lazy"><span>Sales: quantity by age and gender, month-on-month change, and sales to date</span></button>
+  <button type="button" data-view><img src="../media/adventure-country.webp" width="1120" height="650" alt="Country view: profit margin, return rate and this month against its goals" loading="lazy"><span>Country view: profit margin, return rate and this month against its goals</span></button>
+  <button type="button" data-view><img src="../media/adventure-tree.webp" width="1017" height="627" alt="Decomposition tree: sales broken down by category, continent, country and product" loading="lazy"><span>Decomposition tree: sales broken down by category, continent, country and product</span></button>
+  <button type="button" data-view><img src="../media/adventure-cards.webp" width="1121" height="649" alt="The headline numbers on one page" loading="lazy"><span>The headline numbers on one page</span></button>
+  <button type="button" data-view><img src="../media/adventure-moving.webp" width="1121" height="648" alt="Daily sales with two moving averages" loading="lazy"><span>Daily sales with two moving averages</span></button>
+  <button type="button" data-view><img src="../media/adventure-monthly.webp" width="1120" height="647" alt="Month-on-month sales as a waterfall" loading="lazy"><span>Month-on-month sales as a waterfall</span></button>
+  <button type="button" data-view><img src="../media/adventure-todate.webp" width="1120" height="650" alt="Month, quarter and year-to-date sales" loading="lazy"><span>Month, quarter and year-to-date sales</span></button>
+  <button type="button" data-view><img src="../media/adventure-forecast.webp" width="1121" height="649" alt="Quarterly sales with a forecast" loading="lazy"><span>Quarterly sales with a forecast</span></button>
+  <button type="button" data-view><img src="../media/adventure-bookmarks.webp" width="1121" height="649" alt="Sales by month, with bookmarks to switch between sales and cost" loading="lazy"><span>Sales by month, with bookmarks to switch between sales and cost</span></button>
+  <button type="button" data-view><img src="../media/adventure-narrative.webp" width="1121" height="646" alt="Smart narrative: the report describing its own charts" loading="lazy"><span>Smart narrative: the report describing its own charts</span></button>
+  <button type="button" data-view><img src="../media/adventure-radar.webp" width="1121" height="649" alt="Radar charts by sub-category, occupation and education" loading="lazy"><span>Radar charts by sub-category, occupation and education</span></button>
+  <button type="button" data-view><img src="../media/adventure-scatter.webp" width="1118" height="648" alt="Sales against cost by sub-category and continent, animated by month" loading="lazy"><span>Sales against cost by sub-category and continent, animated by month</span></button>
+  <button type="button" data-view><img src="../media/adventure-map.webp" width="1118" height="647" alt="Total sales by country" loading="lazy"><span>Total sales by country</span></button>
+  <button type="button" data-view><img src="../media/adventure-qna.webp" width="1118" height="649" alt="A Q&amp;A visual answering “total sales by gender and occupation”" loading="lazy"><span>A Q&amp;A visual answering “total sales by gender and occupation”</span></button>
+</div>
+</main>
+
+<a class="next" href="afterclass.html">Next project<span class="big">AfterClass</span></a>
+<div class="end2"><a href="../index.html">Home</a><a href="mailto:haroonbangash98@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroonbangash/">LinkedIn</a><a href="https://github.com/HaroonBangash">GitHub</a></div>
+<script>window.EXAMPLES=[]</script><script src="../assets/viz.js"></script>
+</body></html>

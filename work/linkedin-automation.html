@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn post generator by Haroon Bangash</title><meta name="description" content="Give it a topic and an audience. A researched LinkedIn post and a matching AI-generated image arrive by email. Built in n8n with Gemini.">
+<meta property="og:title" content="LinkedIn post generator by Haroon Bangash"><meta property="og:description" content="Give it a topic and an audience. A researched LinkedIn post and a matching AI-generated image arrive by email. Built in n8n with Gemini."><meta property="og:type" content="website"><meta property="og:image" content="https://haroonbangash.online/media/linkedin-workflow.webp"><link rel="canonical" href="https://haroonbangash.online/work/linkedin-automation.html"><meta property="og:url" content="https://haroonbangash.online/work/linkedin-automation.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EE"><link rel="icon" href="../media/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="case" style="--a:#96690A"><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="me" href="../index.html">Haroon Bangash</a><a href="../index.html#work">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="pill on sm" href="mailto:haroonbangash98@gmail.com">Email me</a></nav>
+
+<main id="main">
+<header class="top">
+  <h1>LinkedIn post generator</h1>
+  <p class="lede">Give it a topic and an audience. A researched LinkedIn post and a matching AI-generated image arrive by email.</p>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>AI automation engineer</dd></div>
+    <div><dt>Built with</dt><dd>n8n, Google Gemini, Tavily search, Gmail</dd></div>
+    <div><dt>Input</dt><dd>Email address, topic, target audience</dd></div>
+    <div><dt>Output</dt><dd>A finished post and its image, by email</dd></div>
+  </dl>
+</header>
+
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/linkedin-workflow.webp" width="1548" height="563" alt="The full n8n workflow: form, LinkedIn Post Agent, Image Prompt Agent, image generation and email delivery"></button></div>
+
+<dl class="nums">
+  <div><dt>fields on the form</dt><dd>3</dd></div>
+  <div><dt>AI agents working in sequence</dt><dd>2</dd></div>
+  <div><dt>email with the post and its image</dt><dd>1</dd></div>
+</dl>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">The problem</h2>
+  <div><p>Posting on LinkedIn regularly means researching a topic, writing the post and designing an image to go with it. Every time.</p><p>This workflow takes over the writing and the design work, for founders, marketers and creators who want consistent content without doing it by hand.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">How it runs</h2>
+  <div><ol class="flow">
+      <li style="--m:20%"><b>Form</b>Someone submits their email address, a topic and the audience they want to reach.</li>
+      <li style="--m:40%"><b>Research and write</b>The LinkedIn Post Agent searches the web through Tavily and writes the post with Gemini.</li>
+      <li style="--m:60%"><b>Plan the visual</b>A second agent turns the finished post into a prompt for a branded image.</li>
+      <li style="--m:80%"><b>Generate</b>Gemini generates the image from that prompt.</li>
+      <li style="--m:100%"><b>Deliver</b>Gmail sends the post and the image to the address on the form.</li>
+    </ol><p>The writing agent has a web search tool and a memory. The image agent works from the finished post, so the picture matches what was written.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Tested end to end</h2>
+  <div><p>I ran it with Satoshi Nakamoto as the topic. The email arrived with a post written for banks and the digital currency sector, its hashtags, and the generated image attached.</p><button class="shot" type="button" data-view><img src="../media/linkedin-email.webp" width="1568" height="515" alt="The test email in Gmail: a LinkedIn post about Satoshi Nakamoto with a generated image attached" loading="lazy"></button></div>
+</section>
+
+<section class="part" style="padding-bottom:0">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Take a closer look</h2>
+  <p>Select any screen to enlarge it.</p>
+</section>
+<div class="strip" tabindex="0" role="region" aria-label="Screenshots">
+  <button type="button" data-view><img src="../media/linkedin-input.webp" width="653" height="357" alt="The form trigger and the LinkedIn Post Agent, with its Gemini model, memory and Tavily search" loading="lazy"><span>The form trigger and the LinkedIn Post Agent, with its Gemini model, memory and Tavily search</span></button>
+  <button type="button" data-view><img src="../media/linkedin-pipeline.webp" width="1139" height="351" alt="From the post to the image prompt, the generated image and the email" loading="lazy"><span>From the post to the image prompt, the generated image and the email</span></button>
+</div>
+</main>
+
+<a class="next" href="phishing-simulation.html">Next project<span class="big">Phishing simulation lab</span></a>
+<div class="end2"><a href="../index.html">Home</a><a href="mailto:haroonbangash98@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroonbangash/">LinkedIn</a><a href="https://github.com/HaroonBangash">GitHub</a></div>
+<script>window.EXAMPLES=[]</script><script src="../assets/viz.js"></script>
+</body></html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support ticket sentiment by Haroon Bangash</title><meta name="description" content="A client’s ticket classifier was stuck at about 20% accuracy. The cause was in the data. I rebuilt the pipeline, fine-tuned RoBERTa and shipped it as an API.">
+<meta property="og:title" content="Support ticket sentiment by Haroon Bangash"><meta property="og:description" content="A client’s ticket classifier was stuck at about 20% accuracy. The cause was in the data. I rebuilt the pipeline, fine-tuned RoBERTa and shipped it as an API."><meta property="og:type" content="website"><meta property="og:image" content="https://haroonbangash.online/media/sentiment-training.webp"><link rel="canonical" href="https://haroonbangash.online/work/ticket-sentiment.html"><meta property="og:url" content="https://haroonbangash.online/work/ticket-sentiment.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EE"><link rel="icon" href="../media/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="case" style="--a:#3558B8"><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="me" href="../index.html">Haroon Bangash</a><a href="../index.html#work">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="pill on sm" href="mailto:haroonbangash98@gmail.com">Email me</a></nav>
+
+<main id="main">
+<header class="top">
+  <h1>Support ticket sentiment</h1>
+  <p class="lede">A client’s ticket classifier was stuck at about 20% accuracy. The cause was in the data, not the model. I rebuilt the pipeline, fine-tuned RoBERTa and shipped it as an API.</p>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>NLP and machine learning engineer</dd></div>
+    <div><dt>Built with</dt><dd>Python, Hugging Face, RoBERTa, scikit-learn, FastAPI, Docker</dd></div>
+    <div><dt>Type</dt><dd>Freelance client project</dd></div>
+    <div><dt>Delivered</dt><dd>Trained model, REST API, interactive docs</dd></div>
+  </dl>
+</header>
+
+<div class="poster duo" style="--c1:1200fr;--c2:1000fr">
+  <button class="shot" type="button" data-view><img src="../media/sentiment-training.webp" width="1200" height="800" alt="Training and validation loss falling over four epochs while validation accuracy climbs from 0.2 to above 0.8"></button>
+  <button class="shot" type="button" data-view><img src="../media/sentiment-confusion.webp" width="1000" height="800" alt="RoBERTa confusion matrix across five classes: mild negative, mild positive, neutral, strong negative and strong positive"></button>
+</div>
+
+<dl class="nums">
+  <div><dt>accuracy of the model I was handed</dt><dd>~20%</dd></div>
+  <div><dt>accuracy after the rebuild</dt><dd>80%+</dd></div>
+  <div><dt>sentiment classes, from strong negative to strong positive</dt><dd>5</dd></div>
+  <div><dt>training epochs</dt><dd>4</dd></div>
+</dl>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">The problem</h2>
+  <div><p>The client wanted incoming support tickets sorted by sentiment automatically. Sorting them by hand does not scale, and it delays replies.</p><p>They already had a transformer model. It was stuck at about 20% accuracy. With five classes, that is what guessing scores.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Data before model</h2>
+  <div><p>Before changing the model, I went through the data. The low accuracy traced back to data quality issues, not to the choice of model.</p><p>So the data was fixed first. Then I rebuilt the training pipeline on top of it, and only then fine-tuned.</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">How it was rebuilt</h2>
+  <div><ol class="flow">
+      <li style="--m:20%"><b>Debug the data</b>Find and fix the quality issues that were holding accuracy down.</li>
+      <li style="--m:40%"><b>Set a baseline</b>TF-IDF with logistic regression, so the transformer has something to beat.</li>
+      <li style="--m:60%"><b>Fine-tune</b>A RoBERTa model, trained on the corrected tickets.</li>
+      <li style="--m:80%"><b>Evaluate</b>Accuracy, precision, recall and F1, with a confusion matrix across all five classes.</li>
+      <li style="--m:100%"><b>Deploy</b>A FastAPI service in Docker, with interactive documentation.</li>
+    </ol></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">What the charts say</h2>
+  <div><p>Validation accuracy sits at 20% after the first epoch and is above 80% by the third. Training and validation loss fall together.</p><p>The confusion matrix shows where it is strong and where it still slips. Strongly negative and strongly positive tickets are the easiest: 42 and 43 of 48 correct. Most of the remaining mistakes are between neighbours, such as a mildly positive ticket read as strongly positive (18 of 48) or a mildly negative one read as neutral (14 of 48).</p></div>
+</section>
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Shipped as a service</h2>
+  <div><p>The model runs behind a FastAPI service packaged with Docker. Send the text of a ticket to the /predict endpoint and it answers with a prediction and a confidence score.</p><p>The interactive documentation lets the client try it in a browser, without writing any code.</p><button class="shot" type="button" data-view><img src="../media/sentiment-api.webp" width="1400" height="1443" alt="FastAPI documentation page: a ticket about being charged twice is sent to /predict and the response comes back as a billing inquiry with a confidence of 0.9" loading="lazy"></button></div>
+</section>
+
+<section class="part" style="padding-bottom:0">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Take a closer look</h2>
+  <p>Select any screen to enlarge it.</p>
+</section>
+<div class="strip" tabindex="0" role="region" aria-label="Screenshots">
+  <button type="button" data-view><img src="../media/sentiment-compare.webp" width="1200" height="800" alt="Logistic regression baseline against RoBERTa on accuracy, precision, recall and F1" loading="lazy"><span>Logistic regression baseline against RoBERTa on accuracy, precision, recall and F1</span></button>
+</div>
+</main>
+
+<a class="next" href="linkedin-automation.html">Next project<span class="big">LinkedIn post generator</span></a>
+<div class="end2"><a href="../index.html">Home</a><a href="mailto:haroonbangash98@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroonbangash/">LinkedIn</a><a href="https://github.com/HaroonBangash">GitHub</a></div>
+<script>window.EXAMPLES=[]</script><script src="../assets/viz.js"></script>
+</body></html>
