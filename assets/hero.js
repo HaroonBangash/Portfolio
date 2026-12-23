@@ -37,6 +37,48 @@
     by.forEach((a, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   }
 
+  // phones: the menu button drops a sheet of tiles. A tile, the shade, Escape or a pull on the grip puts it away
+  const burger = $("#hx-burger"), drop = $("#hx-drop"), dropBg = $("#hx-drop-bg");
+  if (burger && drop && dropBg) {
+    const nav = $(".hx-nav"), behind = [...document.body.children].filter(el => ![nav, drop, dropBg].includes(el) && el.tagName !== "SCRIPT");
+    const isOpen = () => burger.getAttribute("aria-expanded") === "true";
+    const setMenu = on => {
+      if (on === isOpen()) return;
+      burger.setAttribute("aria-expanded", on); burger.setAttribute("aria-label", on ? "Close menu" : "Menu");
+      drop.style.transform = ""; drop.classList.toggle("open", on); dropBg.classList.toggle("open", on);
+      root.classList.toggle("hx-lock", on); behind.forEach(el => { el.inert = on; });
+    };
+    burger.addEventListener("click", () => setMenu(!isOpen()));
+    dropBg.addEventListener("click", () => setMenu(false));
+    $(".hx-logo").addEventListener("click", () => setMenu(false));
+    drop.addEventListener("click", e => { if (e.target.closest("a.dp")) setMenu(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) { setMenu(false); burger.focus(); } });
+    matchMedia("(min-width:768px)").addEventListener("change", () => setMenu(false));
+    $("#dp-ask").addEventListener("click", () => { setMenu(false); $("#hx-open").click(); });
+
+    // the grip: pull up to close
+    const dgrip = $("#dp-grip"); let gy = null;
+    dgrip.addEventListener("pointerdown", e => { gy = e.clientY; drop.classList.add("drag"); try { dgrip.setPointerCapture(e.pointerId); } catch (x) {} });
+    dgrip.addEventListener("pointermove", e => { if (gy != null) drop.style.transform = `translateY(${Math.min(0, e.clientY - gy)}px)`; });
+    ["pointerup", "pointercancel"].forEach(t => dgrip.addEventListener(t, e => { if (gy == null) return; const far = gy - e.clientY > 60; gy = null; drop.classList.remove("drag"); drop.style.transform = ""; if (far && t === "pointerup") setMenu(false); }));
+
+    // the swipe: it is a link, so a tap or Enter works too; a swipe that stops short springs back
+    const sw = $("#dp-swipe"), knob = $(".dp-knob", sw); let sx = null, dx = 0, swiped = false, sending = false;
+    const room = () => sw.clientWidth - knob.offsetWidth - 2 * knob.offsetLeft;
+    sw.addEventListener("pointerdown", e => { sx = e.clientX; dx = 0; swiped = false; });
+    sw.addEventListener("pointermove", e => {
+      if (sx == null) return; dx = Math.max(0, Math.min(room(), e.clientX - sx));
+      if (!swiped && Math.abs(e.clientX - sx) > 6) { swiped = true; sw.classList.add("drag"); try { sw.setPointerCapture(e.pointerId); } catch (x) {} }
+      if (swiped) { knob.style.transform = `translateX(${dx}px)`; sw.classList.toggle("full", dx > room() * .8); }
+    });
+    ["pointerup", "pointercancel"].forEach(t => sw.addEventListener(t, () => {
+      if (sx == null) return; sx = null;
+      if (t === "pointerup" && swiped && dx > room() * .8) { sending = true; sw.click(); sending = false; }
+      sw.classList.remove("drag", "full"); knob.style.transform = ""; setTimeout(() => { swiped = false; }, 0);
+    }));
+    sw.addEventListener("click", e => { if (swiped && !sending) e.preventDefault(); });
+  }
+
   // Ask / Contact
   const seg = $$(".hx-seg button");
   const pick = b => seg.forEach(x => {
@@ -120,6 +162,7 @@
         rest().forEach(el => { el.inert = false; });
         root.classList.remove("hx-lock"); document.body.style.paddingRight = "";
         busy = false; opener.focus({ preventScroll: true });
+        if (document.activeElement !== opener && burger) burger.focus({ preventScroll: true }); // on phones the opener is not shown
       };
       if (mode === "calm") return end();
       const pulled = sheet.style.transform, base = sheet.getBoundingClientRect(), home = slot.getBoundingClientRect();

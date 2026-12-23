@@ -49,7 +49,27 @@
   <!-- Opens the portrait card as a sheet over the page; without JavaScript it is a plain email link -->
   <a class="hx-mail" id="hx-open" href="mailto:haroonbangash98@gmail.com" style="--i:6"><img src="media/hero-avatar.webp" width="160" height="160" alt=""><span>Ask Haroon</span></a>
   <a class="hx-logo" href="#top" aria-label="Haroon Bangash, back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52C22 50 26 18 34 18s10 32 24 34z" fill="#F6F4EE"/><circle cx="34" cy="11" r="4.5" fill="#7FD6B0"/></svg><span>haroonbangash</span></a>
+  <!-- Phones only: opens the sheet of tiles below, in place of the tabs -->
+  <button class="hx-burger" id="hx-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hx-drop"><i></i><i></i></button>
 </nav>
+<div class="hx-drop-bg" id="hx-drop-bg"></div>
+<div class="hx-drop" id="hx-drop" role="region" aria-label="Menu">
+  <div class="dp-in">
+    <div class="dp dp-time">
+      <p class="dp-city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg>Rawalpindi</p>
+      <p class="dp-clock" aria-label="Local time in Rawalpindi"><span id="dp-hm">00:00</span><small id="dp-ss">:00</small></p>
+      <div class="dp-globe"><canvas id="dp-globe" aria-hidden="true"></canvas><i class="ft-pin" id="dp-pin" aria-hidden="true"><b></b></i></div>
+    </div>
+    <button class="dp dp-ask" id="dp-ask" type="button" aria-haspopup="dialog"><img src="media/hero-portrait.webp" width="800" height="1000" alt=""><span class="dp-cap"><b>Ask Haroon</b><small>Quick answers</small></span></button>
+    <a class="dp-swipe" id="dp-swipe" href="https://wa.me/923325253799" target="_blank" rel="noopener" draggable="false" aria-label="Write to Haroon on WhatsApp"><i class="dp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Swipe to WhatsApp me</span></a>
+    <a class="dp dp-dark" href="#top"><b>About me</b><small>What I build</small></a>
+    <a class="dp" href="#experience"><b>Experience</b><small>Roles and results</small></a>
+    <a class="dp dp-mint" href="#skills"><b>Skills</b><small>With evidence</small></a>
+    <a class="dp" href="#contact"><b>Contact</b><small>Open to remote roles</small></a>
+    <a class="dp dp-work" href="#work"><img src="media/afterclass-home.webp" alt="" loading="lazy"><img src="media/coursepilot-home.webp" alt="" loading="lazy"><b>Work</b><small>18 projects, each with the full story</small></a>
+  </div>
+  <div class="dp-grip" id="dp-grip" aria-hidden="true"></div>
+</div>
 
 <!-- Opening: a card that is drawn on load, with the name, a portrait whose eyes move, and skills that fall into a pile -->
 <header class="hx" id="top">
