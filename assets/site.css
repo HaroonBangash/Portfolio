@@ -29,6 +29,11 @@ h2{font-size:clamp(2.4rem,5.2vw,4.75rem)}
 h3{font-size:clamp(1.55rem,2.3vw,2.15rem);line-height:1.12;font-weight:400;letter-spacing:-.02em}
 h1 em,h2 em,h3 em,.role em{font-style:italic;color:var(--a)}
 p{max-width:62ch;text-wrap:pretty}
+/* running text is set justified, with hyphens so the gaps between words stay even on narrow screens */
+p,li,figcaption{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+/* not where it would only open holes: lists set with line breaks, narrow step cards, short labels and the chat */
+p:has(br),.flow li,.org,.when,.ft-date,.verdict p,.ask .q,.hx-say,.hx-told,.hx-asked,.hx-hint{text-align:start;-webkit-hyphens:manual;hyphens:manual}
+@media(max-width:340px){p,li,figcaption{text-align:start}}   /* the narrowest phones have too few words on a line to justify */
 a{color:inherit;text-decoration-color:var(--line-2);text-underline-offset:.24em;text-decoration-thickness:1px;transition:text-decoration-color .2s,color .2s}
 a:hover{text-decoration-color:currentColor}
 img,video,canvas{display:block;max-width:100%}
@@ -290,7 +295,7 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
    ============================================================================================ */
 .home{--navh:3.7rem;--sel:#16634A;--navx:max(.9rem,calc(var(--gut) - 3rem));background:var(--dots),var(--paper)}
 .hx-nav{position:sticky;top:.7rem;z-index:30;display:flex;align-items:center;gap:.3rem;height:var(--navh);margin:.7rem var(--navx) 0;padding:.35rem;border-radius:18px;background:color-mix(in srgb,var(--paper-2) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);font-size:.97rem;font-weight:500}
-.hx-burger,.hx-drop,.hx-drop-bg{display:none}
+.hx-burger,.hx-drop,.hx-drop-bg,.hx-next{display:none}
 .hx-tabs{display:flex;gap:.3rem;height:100%;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.hx-tabs::-webkit-scrollbar{display:none}
 .hx-nav a{display:inline-flex;align-items:center;flex:none;height:100%;padding:0 1.3rem;border-radius:13px;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
 .hx-nav .t{color:var(--ink-2);background:rgba(255,254,251,.42)}
@@ -451,11 +456,10 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
 /* phones: the bar is the logo and a menu button, which drops a sheet of tiles from the top of the screen.
    Without JavaScript the tabs stay in the bar and scroll */
 @media(max-width:767.98px){
-  .hx-nav{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--line),var(--shadow)}
   html:not(.hx-js) .hx-logo span,html:not(.hx-js) .hx-mail span{display:none}
   .hx-js .hx-tabs,.hx-js .hx-mail{display:none}
   .hx-js .hx-logo{margin-right:auto}
-  .hx-js .hx-burger{display:grid;place-content:center;gap:6px;flex:none;width:3rem;height:100%;padding:0;border-radius:13px;background:var(--paper-2);-webkit-tap-highlight-color:transparent}
+  .hx-js .hx-burger{display:grid;place-content:center;gap:6px;flex:none;width:3rem;height:100%;padding:0;border-radius:13px;background:var(--card);-webkit-tap-highlight-color:transparent}
   .hx-burger i{width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease)}
   .hx-burger[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
   .hx-burger[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
@@ -488,11 +492,73 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
   .dp-work::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,var(--card) 62%)}.dp-work b,.dp-work small{position:relative;z-index:1}
   .dp-grip{flex:none;height:1.7rem;touch-action:none;cursor:grab}.dp-grip::after{content:"";display:block;width:2.3rem;height:4px;margin:.75rem auto 0;border-radius:2px;background:var(--line-2)}
 }
+/* phones, the opening: the words and the portrait are two cards, one under the other. No pile of tags, no replay */
+@media(max-width:767.98px){
+  .hx{padding-bottom:0}
+  .hx-js .hx-replay{display:none}
+  .hx-frame{display:block;min-height:0;padding:0;background:none;border-radius:0;box-shadow:none}
+  .hx-anim.hx-r .hx-frame{box-shadow:none}
+  .hx-copy{padding:1.5rem 1.35rem 1.35rem;border-radius:24px;background:var(--card)}
+  .hx-slot{width:100%;margin:.8rem 0 0}
+  .hx-pit{display:none}
+  .hx-qs{flex-direction:row;flex-wrap:wrap}
+  .hx-next{position:relative;display:block;width:max-content;margin:0 auto;padding:2.6rem 0 3.4rem;text-decoration:none}
+  .hx-next::before{content:"";position:absolute;left:50%;top:0;bottom:.3rem;width:2px;margin-left:-1px;background:#3F63D6}
+  .hx-next::after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px #3F63D6}
+  .hx-next span{position:relative;display:block;padding:.4rem .7rem;border-radius:7px;background:#3F63D6;color:#fff;font-size:.74rem;font-weight:600;line-height:1.2}
+  .hx-anim .hx-next{opacity:0}
+  .ap{padding-top:.2rem}
+}
+@media(max-width:360px){.hx-copy{padding-inline:1.1rem}.hx-role{font-size:.95rem}.ap-tabs button{font-size:.76rem}}
 @media(max-width:640px){
   .hx{padding-inline:var(--pad)}.hx-frame{border-radius:22px}.hx-anim.hx-r .hx-frame{border-radius:22px}
   .hx-tag{height:2rem;padding:0 .75rem;border-radius:10px;font-size:.9rem}.hx-tag.ic{width:2.35rem;height:2.35rem}.hx-tag.ic svg{width:1.3rem;height:1.3rem}
   .hx-name{letter-spacing:.05em}
 }
+
+/* ------------------------------------------------------------------ my approach (home page)
+   One dark card. Three tracks, picked with the tabs; in each, the steps open one at a time.
+   Without JavaScript the tabs are hidden and the three tracks show one under the other. */
+.ap{padding-top:clamp(2.2rem,4.6vw,4.2rem)}
+.ap-card{padding:clamp(.65rem,1.6vw,1.4rem);border-radius:clamp(24px,2.6vw,32px);background:radial-gradient(circle at 1px 1px,rgba(246,244,238,.07) 1px,transparent 1.5px) 0 0/18px 18px,var(--ink);color:var(--paper)}
+.ap-card :focus-visible{outline-color:var(--mint)}
+.ap-tabs{display:none;gap:.2rem;padding:.25rem;border-radius:14px;background:rgba(246,244,238,.07)}
+.ap-js .ap-tabs{display:flex}
+.ap-tabs button{flex:1;min-width:0;padding:.72rem .3rem;border-radius:10px;font-size:.88rem;font-weight:600;line-height:1.2;color:rgba(246,244,238,.72);transition:background .25s,color .25s}
+.ap-tabs button:hover{color:var(--paper)}
+.ap-tabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
+.ap-pane{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.3rem clamp(1.5rem,4vw,4rem);align-items:start;padding:clamp(1.3rem,2.6vw,2.4rem) clamp(.35rem,1.4vw,1.2rem) 0}
+.ap-pane[hidden]{display:none}
+.ap-pane+.ap-pane{margin-top:1.5rem}
+.ap-head{position:sticky;top:6rem}
+.ap-pane h2{font-size:clamp(1.95rem,3.5vw,3.1rem);line-height:1.06}
+.ap-pane h2 em{color:var(--mint)}
+.ap-sub{margin-top:.8rem;font-size:1rem;line-height:1.5;color:rgba(246,244,238,.68)}
+.ap-steps{display:grid;gap:.4rem;margin-inline:calc(-1*clamp(.35rem,1.4vw,1.2rem) + .1rem)}
+.ap-steps details{border-radius:16px;background:rgba(246,244,238,.06);transition:background .25s}
+.ap-steps details[open]{background:rgba(246,244,238,.105)}
+.ap-steps summary{display:flex;align-items:center;gap:.75rem;padding:.8rem .95rem .8rem .8rem;border-radius:16px;font-size:1.04rem;line-height:1.25;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.ap-steps summary::-webkit-details-marker{display:none}
+.ap-steps summary b{font-weight:600}
+.ap-steps summary i{flex:none;display:grid;place-items:center;width:2.1rem;height:1.75rem;border-radius:8px;background:rgba(246,244,238,.09);font:500 .76rem/1 var(--mono);color:rgba(246,244,238,.72);transition:background .25s,color .25s}
+.ap-steps details[open] summary i{background:var(--mint);color:var(--green-deep)}
+.ap-steps summary::after{content:"";flex:none;width:.45rem;height:.45rem;margin:0 .2rem .2rem auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;opacity:.6;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.ap-steps details[open] summary::after{margin-bottom:-.2rem;transform:rotate(-135deg)}
+.ap-body{padding:.1rem 1rem 1rem 3.65rem}
+.ap-body p{font-size:.95rem;line-height:1.5;color:rgba(246,244,238,.84)}
+.ap-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem;padding:0;list-style:none}
+.ap-chips li{padding:.32rem .62rem;border-radius:8px;background:rgba(246,244,238,.06);box-shadow:inset 0 0 0 1px rgba(246,244,238,.11);font-size:.8rem;font-weight:500;line-height:1.3}
+.ap-meta{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;margin-top:.95rem;padding-top:.8rem;border-top:1px solid rgba(246,244,238,.12)}
+.ap-meta dt{font-size:.74rem;line-height:1.3;color:rgba(246,244,238,.58)}
+.ap-meta dd{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .8rem;margin-top:.35rem;font-size:.84rem;font-weight:500;line-height:1.3}
+.ap-meta dd span{padding:.32rem .62rem;border-radius:8px;background:rgba(190,231,208,.15);color:var(--mint)}
+.ap-meta dd a{padding:.32rem 0;color:var(--paper);text-decoration-color:rgba(246,244,238,.42)}.ap-meta dd a:hover{color:var(--mint)}
+.ap-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:clamp(.7rem,1.6vw,1.4rem);padding:1.05rem 1.4rem;border-radius:16px;background:var(--card);color:var(--ink);font-weight:600;line-height:1.2;text-decoration:none;transition:background .25s}
+.ap-cta:hover{background:var(--mint)}
+@media(prefers-reduced-motion:no-preference){.ap-steps details[open] .ap-body{animation:ap-in .4s var(--ease)}}
+@keyframes ap-in{from{opacity:0;transform:translateY(-5px)}}
+@media(max-width:900px){.ap-pane{grid-template-columns:minmax(0,1fr)}.ap-head{position:static}}
+@media(max-width:520px){.ap-tabs button{font-size:.82rem}.ap-body{padding-left:.95rem}}
 
 /* ------------------------------------------------------------------ closing block (home page)
    The name set as wide as the page with the intro's seven shapes dropped on it, then two cards:

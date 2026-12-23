@@ -255,7 +255,11 @@
   let tagsOn = false;
   function startTags(instant) {
     const pit = $("#hx-pit"), frame = $(".hx-frame"), copy = $(".hx-copy"), idc = $(".hx-slot");
-    if (tagsOn || !pit || !frame) return; tagsOn = true;
+    if (tagsOn || !pit || !frame) return;
+    // phones have no pile; if the window is later made wider, it is shown already settled
+    const phone = matchMedia("(max-width:767.98px)");
+    if (phone.matches) { phone.addEventListener("change", () => startTags(true), { once: true }); return; }
+    tagsOn = true;
 
     const G = 2300, SLOP = .6, BIAS = .2, BOUNCE = .22, FRICTION = .55, ITER = 8, H = 1 / 120;
     const body = (x, y, hw, hh, solid) => { const m = solid ? 0 : hw * hh * .004; return { x, y, a: 0, vx: 0, vy: 0, w: 0, hw, hh, im: m ? 1 / m : 0, ii: m ? 3 / (m * (hw * hw + hh * hh)) : 0, c: 1, s: 0, ex: hw, ey: hh, el: null }; };

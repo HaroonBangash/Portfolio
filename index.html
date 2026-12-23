@@ -138,12 +138,187 @@
 
       <div class="hx-pit" id="hx-pit" aria-hidden="true"></div>
     </div>
+    <!-- Phones only: a drawn line from the card down to the next part -->
+    <a class="hx-next" href="#approach"><span>Scroll &rarr; My approach</span></a>
     <div class="hx-sel" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="hx-size"></b></div>
     <div class="hx-cur" id="hx-cur" aria-hidden="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 1.5v13.2l3.7-3.2 2.3 5.3 2.7-1.2-2.3-5.2h5z" fill="#171915" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Haroon</b></div>
   </div>
 </header>
 
 <main>
+
+<!-- My approach: three tracks, each a list of steps that open one at a time. Every step names the project it comes from.
+     Without JavaScript the three tracks show one under the other -->
+<section class="ap" id="approach" aria-label="My approach">
+  <p class="hx-label ap-label"><span># My approach</span></p>
+  <div class="ap-card">
+    <div class="ap-tabs" role="tablist" aria-label="Kind of work">
+      <button type="button" role="tab" id="ap-t0" aria-controls="ap-p0" aria-selected="true">AI systems</button>
+      <button type="button" role="tab" id="ap-t1" aria-controls="ap-p1" aria-selected="false">Analytics</button>
+      <button type="button" role="tab" id="ap-t2" aria-controls="ap-p2" aria-selected="false">Web products</button>
+    </div>
+    <div class="ap-pane" id="ap-p0" role="tabpanel" aria-labelledby="ap-t0">
+      <div class="ap-head"><h2>From a vague problem to a system that <em>will not guess</em></h2><p class="ap-sub">How I take an AI or machine learning problem from the first look at the data to something people can use.</p></div>
+      <div class="ap-steps">
+        <details name="ap-0" open>
+          <summary><i>01</i><b>Audit the data</b></summary>
+          <div class="ap-body">
+            <p>Before touching a model, I check what the data can support. A client’s ticket classifier was stuck at about 20% accuracy. The cause was in the data, not the model, so the data was fixed first.</p>
+            <ul class="ap-chips"><li>Data debugging</li><li>Quality fixes</li><li>Rebuilt training pipeline</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Corrected training data</span></dd></div><div><dt>Seen in</dt><dd><a href="work/ticket-sentiment.html">Support ticket sentiment</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-0">
+          <summary><i>02</i><b>Set a baseline</b></summary>
+          <div class="ap-body">
+            <p>A simple model goes first, so the complex one has something to beat. TF-IDF with logistic regression came before RoBERTa. In my UAV research, five reinforcement learning algorithms were compared on equal terms.</p>
+            <ul class="ap-chips"><li>TF-IDF</li><li>Logistic regression</li><li>DDPG, PPO, TRPO, SAC, TD3</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>A baseline to beat</span></dd></div><div><dt>Seen in</dt><dd><a href="work/ticket-sentiment.html">Support ticket sentiment</a><a href="work/uav.html">Multi-UAV path planning</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-0">
+          <summary><i>03</i><b>Build the pipeline</b></summary>
+          <div class="ap-body">
+            <p>Then the system itself. In Coursepilot, notes are split into passages, embedded, retrieved and reranked by a cross-encoder before the model sees anything. In n8n, two agents research, write and illustrate a post in sequence.</p>
+            <ul class="ap-chips"><li>Embeddings</li><li>Cross-encoder reranking</li><li>Gemini</li><li>n8n agents</li><li>RoBERTa fine-tuning</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Working pipeline</span></dd></div><div><dt>Seen in</dt><dd><a href="work/coursepilot.html">Coursepilot</a><a href="work/linkedin-automation.html">LinkedIn post generator</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-0">
+          <summary><i>04</i><b>Add the guardrails</b></summary>
+          <div class="ap-body">
+            <p>The system has to be willing to say “not enough evidence”. Citations are matched against the passages that were actually retrieved. Every link the Tecbro assistant gives is checked against pages that exist, and anything that looks like an email, phone or card number is blanked out before a message is sent.</p>
+            <ul class="ap-chips"><li>Evidence check</li><li>Checked citations</li><li>Refusals</li><li>Private data blanked</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Answers it can stand behind</span></dd></div><div><dt>Seen in</dt><dd><a href="work/coursepilot.html">Coursepilot</a><a href="work/tecbro.html">Tecbro</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-0">
+          <summary><i>05</i><b>Evaluate in the open</b></summary>
+          <div class="ap-body">
+            <p>I measure on a benchmark and publish the numbers, including the weak ones. On 36 questions, Coursepilot gave 0% unsupported answers, with 77.8% citation correctness and 75% refusal accuracy. The ticket model is reported with a confusion matrix across all five classes.</p>
+            <ul class="ap-chips"><li>Benchmark set</li><li>Precision, recall and F1</li><li>Confusion matrix</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Evaluation results</span></dd></div><div><dt>Seen in</dt><dd><a href="work/coursepilot.html">Coursepilot</a><a href="work/ticket-sentiment.html">Support ticket sentiment</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-0">
+          <summary><i>06</i><b>Ship it, and say what comes next</b></summary>
+          <div class="ap-body">
+            <p>The result is delivered as something people can use: a FastAPI service in Docker with interactive documentation, or a live web app. Known limits are written down, with what comes next.</p>
+            <ul class="ap-chips"><li>FastAPI</li><li>Docker</li><li>Next.js</li><li>Interactive docs</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>API or live app</span></dd></div><div><dt>Seen in</dt><dd><a href="work/ticket-sentiment.html">Support ticket sentiment</a><a href="work/coursepilot.html">Coursepilot</a></dd></div></dl>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="ap-pane" id="ap-p1" role="tabpanel" aria-labelledby="ap-t1">
+      <div class="ap-head"><h2>From raw files to numbers that <em>tie out</em></h2><p class="ap-sub">How a brief becomes a report that an expert can cross-check.</p></div>
+      <div class="ap-steps">
+        <details name="ap-1" open>
+          <summary><i>01</i><b>Test the brief against the data</b></summary>
+          <div class="ap-body">
+            <p>I start by testing whether the data can support each question. Asked for a churn model, I measured first. Usage did not predict churn, so the most useful thing I delivered was the reason not to build one.</p>
+            <ul class="ap-chips"><li>Data audit</li><li>Correlation checks</li><li>Findings written down</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Audit findings</span></dd></div><div><dt>Seen in</dt><dd><a href="work/churn.html">SaaS revenue and churn</a><a href="work/claims.html">Healthcare claims</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-1">
+          <summary><i>02</i><b>Land and clean</b></summary>
+          <div class="ap-body">
+            <p>Raw files land as plain text, so one bad value can never stop a load. Problems are fixed or flagged before any modelling. In one dataset, 413 of 1,000 dates had day and month swapped.</p>
+            <ul class="ap-chips"><li>SQL Server</li><li>Power Query</li><li>pandas</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Clean, typed tables</span></dd></div><div><dt>Seen in</dt><dd><a href="work/segments.html">Customer segmentation</a><a href="work/finance.html">Enterprise FP&amp;A</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-1">
+          <summary><i>03</i><b>Model</b></summary>
+          <div class="ap-body">
+            <p>A star schema in SQL Server, typed and constrained, with views as the only objects Power BI is allowed to read.</p>
+            <ul class="ap-chips"><li>Star schema</li><li>SQL views</li><li>Semantic model</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Data model</span></dd></div><div><dt>Seen in</dt><dd><a href="work/supply-chain.html">Supply chain control tower</a><a href="work/adventure-works.html">Adventure Works sales</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-1">
+          <summary><i>04</i><b>Measure</b></summary>
+          <div class="ap-body">
+            <p>DAX measures, with the decisions that matter written down. Balances are computed from dates, not flags, and each ledger line is translated at its own month’s average rate.</p>
+            <ul class="ap-chips"><li>DAX</li><li>Currency translation</li><li>Budget and forecast</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Measures and KPIs</span></dd></div><div><dt>Seen in</dt><dd><a href="work/finance.html">Enterprise FP&amp;A</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-1">
+          <summary><i>05</i><b>Validate</b></summary>
+          <div class="ap-body">
+            <p>Every measure is checked against independent SQL, and totals have to tie out. Across 100,000 healthcare claims, $0.00 is left unexplained. For attribution, I rebuilt all 874,690 credit weights in pandas, separately from the SQL.</p>
+            <ul class="ap-chips"><li>Automated checks</li><li>Independent rebuild</li><li>Reconciliation</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Passed checks</span></dd></div><div><dt>Seen in</dt><dd><a href="work/claims.html">Healthcare claims</a><a href="work/attribution.html">Marketing attribution</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-1">
+          <summary><i>06</i><b>Report what the data can and cannot say</b></summary>
+          <div class="ap-body">
+            <p>The report states its limits. Denial rates across 500 providers looked like a ranking, but the spread was what chance alone would produce. So the report shows the distribution and names nobody.</p>
+            <ul class="ap-chips"><li>Power BI</li><li>Method page</li><li>Caveats written down</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Report with its method</span></dd></div><div><dt>Seen in</dt><dd><a href="work/claims.html">Healthcare claims</a><a href="work/segments.html">Customer segmentation</a></dd></div></dl>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="ap-pane" id="ap-p2" role="tabpanel" aria-labelledby="ap-t2">
+      <div class="ap-head"><h2>From a real problem to a <em>live product</em></h2><p class="ap-sub">How a shop or an app goes from the problem to launch, and stays easy to run.</p></div>
+      <div class="ap-steps">
+        <details name="ap-2" open>
+          <summary><i>01</i><b>Start from the problem</b></summary>
+          <div class="ap-body">
+            <p>I begin with what people cannot do today. Buying a freezer suit online is hard, because most people do not know which rating they need, so Tecbro was rebuilt to answer that. AfterClass is four products in one, because students, experts, partners and staff each need something different.</p>
+            <ul class="ap-chips"><li>Who uses it</li><li>What they need</li><li>Scope</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Product scope</span></dd></div><div><dt>Seen in</dt><dd><a href="work/tecbro.html">Tecbro</a><a href="work/afterclass.html">AfterClass</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-2">
+          <summary><i>02</i><b>Get the data and rules right</b></summary>
+          <div class="ap-body">
+            <p>The rules live where they cannot be skipped. Money is stored in whole pence behind a double-entry ledger. Prices are worked out again on the server, and stock is checked inside the same transaction that creates the order.</p>
+            <ul class="ap-chips"><li>PostgreSQL</li><li>Prisma and MySQL</li><li>Transactions</li><li>Double-entry ledger</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Schema and business rules</span></dd></div><div><dt>Seen in</dt><dd><a href="work/afterclass.html">AfterClass</a><a href="work/urban-lane.html">Urban Lane</a><a href="work/tecbro.html">Tecbro</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-2">
+          <summary><i>03</i><b>Build the experience</b></summary>
+          <div class="ap-body">
+            <p>Then the part people see, built to help them choose. On Tecbro, shoppers drag a dial to the temperature they work in, and the shop puts together three matching pieces.</p>
+            <ul class="ap-chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>React Native</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Storefront or app</span></dd></div><div><dt>Seen in</dt><dd><a href="work/tecbro.html">Tecbro</a><a href="work/urban-lane.html">Urban Lane</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-2">
+          <summary><i>04</i><b>Give the owner control</b></summary>
+          <div class="ap-body">
+            <p>The owner should be able to run everything without a developer: products, orders, stock, coupons and the layout of the home page, with analytics that go well past a sales total.</p>
+            <ul class="ap-chips"><li>Admin panel</li><li>Analytics</li><li>Orders and stock</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Admin and analytics</span></dd></div><div><dt>Seen in</dt><dd><a href="work/tecbro.html">Tecbro</a><a href="work/urban-lane.html">Urban Lane</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-2">
+          <summary><i>05</i><b>Secure and test</b></summary>
+          <div class="ap-body">
+            <p>I review my own code like an outsider. On AfterClass that found nine weaknesses, each fixed with a test so it cannot come back, alongside 217 service tests, 81 browser journeys and no accessibility violations in automated scans.</p>
+            <ul class="ap-chips"><li>Security review</li><li>Integration tests</li><li>Browser tests</li><li>Accessibility scans</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Test suite</span></dd></div><div><dt>Seen in</dt><dd><a href="work/afterclass.html">AfterClass</a></dd></div></dl>
+          </div>
+        </details>
+        <details name="ap-2">
+          <summary><i>06</i><b>Launch and hand over</b></summary>
+          <div class="ap-body">
+            <p>Live, hosted and ready to be found. Tecbro runs in two languages and five currencies. Urban Lane is live with 460 products, buying guides and structured product data for search.</p>
+            <ul class="ap-chips"><li>Hosting</li><li>Languages and currencies</li><li>SEO</li></ul>
+            <dl class="ap-meta"><div><dt>Output</dt><dd><span>Live product</span></dd></div><div><dt>Seen in</dt><dd><a href="work/tecbro.html">Tecbro</a><a href="work/urban-lane.html">Urban Lane</a></dd></div></dl>
+          </div>
+        </details>
+      </div>
+    </div>
+    <a class="ap-cta" href="https://wa.me/923325253799" target="_blank" rel="noopener">Discuss a project <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</section>
 
 <!-- Five real products that take turns on the stage -->
 <section class="open" aria-label="What I build">

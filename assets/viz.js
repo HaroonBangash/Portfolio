@@ -149,4 +149,22 @@
     btn.addEventListener("click", () => { hold = !hold; name(); start(); });
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; start(); }).observe(cv); addEventListener("resize", () => { T.resize(); T.render(); }); start();
   }
+
+  // My approach: the tabs show one track at a time (arrow keys move between them); in a track, one step is open at a time
+  const ap = document.getElementById("approach");
+  if (ap) {
+    const tabs = [...ap.querySelectorAll(".ap-tabs button")], panes = [...ap.querySelectorAll(".ap-pane")];
+    const pick = (i, focus) => {
+      tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+      panes.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => pick(i));
+      t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } });
+    });
+    // browsers that do not know <details name> get the same behaviour by hand
+    panes.forEach(p => { const all = [...p.querySelectorAll("details")]; all.forEach(d => d.addEventListener("toggle", () => { if (d.open) all.forEach(o => { if (o !== d) o.open = false; }); })); });
+    ap.classList.add("ap-js"); pick(0);
+  }
 })();
