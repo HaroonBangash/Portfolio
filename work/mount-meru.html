@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reptiles and amphibians on Mount Meru by Haroon Bangash</title><meta name="description" content="A statistical analysis in R of reptile and amphibian surveys on Mount Meru, Tanzania: data audit, Welch tests, quasi-Poisson and Gaussian models, PERMANOVA and six sensitivity checks.">
+<meta property="og:title" content="Reptiles and amphibians on Mount Meru by Haroon Bangash"><meta property="og:description" content="A statistical analysis in R of reptile and amphibian surveys on Mount Meru, Tanzania: data audit, Welch tests, quasi-Poisson and Gaussian models, PERMANOVA and six sensitivity checks."><meta property="og:type" content="website"><meta property="og:image" content="https://haroonbangash.online/media/meru-diversity.webp"><link rel="canonical" href="https://haroonbangash.online/work/mount-meru.html"><meta property="og:url" content="https://haroonbangash.online/work/mount-meru.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EE"><link rel="icon" href="../media/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="case" style="--a:#C8643B"><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="me" href="../index.html">Haroon Bangash</a><a href="../index.html#work">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="pill on sm" href="mailto:haroonbangash98@gmail.com">Email me</a></nav>
+
+<main id="main">
+<header class="top">
+  <h1>Reptiles and amphibians on Mount Meru</h1>
+  <p class="lede">Survey data from 68 transects on a Tanzanian mountain, and one question: do disturbed habitats hold fewer reptile and amphibian taxa, and different ones? Answered in R, with every exclusion stated and every result tested for how much it depends on the choices behind it.</p>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>Statistical analyst</dd></div>
+    <div><dt>Built with</dt><dd>R, vegan</dd></div>
+    <div><dt>Data</dt><dd>68 transects, 20 taxa, 10 habitat and climate measures</dd></div>
+    <div><dt>Made for</dt><dd>A freelance client</dd></div>
+  </dl>
+</header>
+
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/meru-diversity.webp" width="1400" height="760" alt="Mean taxon richness 8.14 undisturbed against 6.25 disturbed, and Shannon diversity 1.97 against 1.61, each with a 95% confidence interval"></button></div>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Audit before analysis</h2>
+  <div><p>Every column was checked before a single test ran. That turned up a disturbance label typed with a stray space, which R would have treated as a third group; a transect recorded at 11,390 m on a mountain that tops out at 4,566 m; and two abundance columns sharing one species name. Richness and Shannon values were recomputed from the 20 abundance columns and matched the supplied ones exactly. Sites above 3,400 m were surveyed by eye only, without pitfall traps, so they stayed out of the main comparison. No missing value was filled in.</p></div>
+</section>
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/meru-audit.webp" width="1400" height="640" alt="68 transects in the data, 67 with a valid elevation, 57 with comparable sampling and 48 with complete environmental measures" loading="lazy"></button></div>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Diversity within a transect</h2>
+  <div><p>Disturbed transects held 1.9 fewer taxa on average, 6.3 against 8.1, and their Shannon diversity was lower too, 1.61 against 1.97. Welch t-tests fit because the disturbed group varies far more; with a Holm correction across both tests, each gap holds at p &lt; 0.001.</p></div>
+</section>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Adjusting for the environment</h2>
+  <div><p>Six vegetation measures overlapped heavily, so a PCA reduced them to two axes that keep 87% of their variance. Elevation and mean annual temperature correlate at −0.99, so they went into alternative models rather than one. Richness was modelled with a quasi-Poisson regression, Shannon with a Gaussian one, on 48 complete transects with standardised predictors. Disturbance and elevation both stay clear of no effect; vegetation and invertebrate biomass do not. Variance inflation stayed under 2.7.</p></div>
+</section>
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/meru-models.webp" width="1400" height="700" alt="Adjusted effects: disturbance and elevation lower richness and Shannon diversity; vegetation axes and invertebrate biomass overlap no effect" loading="lazy"></button></div>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Which taxa, not just how many</h2>
+  <div><p>Composition was compared with Bray-Curtis dissimilarities and PERMANOVA over 9,999 permutations: disturbance explains 4.8% of the variation in species mix (p = 0.001). A dispersion test showed disturbed transects are also more spread out (p = 0.006), so part of that signal is variability rather than a shift in the average community. The NMDS map had stress 0.20, so it served as illustration, not evidence.</p></div>
+</section>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Stress-testing the answer</h2>
+  <div><p>Six sensitivity runs changed one choice at a time: complete cases, merged duplicate taxon, presence-absence Jaccard, a forest-matched subset, and two that put the high sites back. The gap holds in every like-for-like comparison. It shrinks only when sites sampled without pitfalls are mixed in, a detection difference rather than an ecological one. The data are observational, so the results show association, not cause.</p></div>
+</section>
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/meru-sensitivity.webp" width="1400" height="640" alt="Richness gap across five scenarios: about minus 1.6 to minus 2.1 in like-for-like comparisons, about minus 1 with an interval reaching zero when visual-only sites are added" loading="lazy"></button></div>
+</main>
+
+<a class="next" href="afterclass.html">Next project<span class="big">AfterClass</span></a>
+<div class="end2"><a href="../index.html">Home</a><a href="mailto:haroonbangash98@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroonbangash/">LinkedIn</a><a href="https://github.com/HaroonBangash">GitHub</a></div>
+<script>window.EXAMPLES=[]</script><script src="../assets/viz.js"></script>
+</body></html>
