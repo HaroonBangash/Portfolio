@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood pressure from ECG and PPG by Haroon Bangash</title><meta name="description" content="A MATLAB pipeline that turns ECG and PPG recordings into features and predicts the next blood-pressure reading with support-vector regression.">
+<meta property="og:title" content="Blood pressure from ECG and PPG by Haroon Bangash"><meta property="og:description" content="A MATLAB pipeline that turns ECG and PPG recordings into features and predicts the next blood-pressure reading with support-vector regression."><meta property="og:type" content="website"><meta property="og:image" content="https://haroonbangash.online/media/bp-scatter.webp"><link rel="canonical" href="https://haroonbangash.online/work/bp-prediction.html"><meta property="og:url" content="https://haroonbangash.online/work/bp-prediction.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F4EE"><link rel="icon" href="../media/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css"></head>
+<body class="case" style="--a:#A8473B"><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="me" href="../index.html">Haroon Bangash</a><a href="../index.html#work">All work</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a class="pill on sm" href="mailto:haroonbangash98@gmail.com">Email me</a></nav>
+
+<main id="main">
+<header class="top">
+  <h1>Blood pressure from ECG and PPG</h1>
+  <p class="lede">A MATLAB pipeline that turns raw heart and pulse recordings into features, then predicts each person’s next blood-pressure reading with support-vector regression. A small model: it beats simple guesses, though not by much.</p>
+  <dl class="meta">
+    <div><dt>My role</dt><dd>Data scientist</dd></div>
+    <div><dt>Built with</dt><dd>MATLAB, Statistics and Machine Learning Toolbox</dd></div>
+    <div><dt>Data</dt><dd>11 people, 213 recording sessions</dd></div>
+    <div><dt>Made for</dt><dd>A freelance client</dd></div>
+  </dl>
+</header>
+
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/bp-traces.webp" width="1400" height="787" alt="One smoothed recording session: a noisy ECG trace above a PPG trace with one clear bump per heartbeat"></button></div>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">The pipeline</h2>
+  <div><p>The data came as eleven Excel workbooks, one per person, with one sheet per recording session. Each session holds an ECG signal, a PPG signal and a cuff blood-pressure reading.</p><ol class="flow">
+      <li style="--m:16%"><b>Read</b>All eleven workbooks, sheet by sheet. 213 sessions came out; one unreadable sheet was skipped and logged.</li>
+      <li style="--m:33%"><b>Features</b>Each signal is gap-filled and smoothed, then summarised: mean, spread, range, energy, number of peaks and the average gap between peaks.</li>
+      <li style="--m:50%"><b>Clean</b>Three readings were sensor glitches, such as 2.4/5.3 and 512/540 mmHg. Removing them left 210 sessions.</li>
+      <li style="--m:67%"><b>Pair</b>Each session is paired with the same person’s next one, giving 199 pairs. Most of them are about a minute apart.</li>
+      <li style="--m:83%"><b>Model</b>Two support-vector regression models, one for systolic and one for diastolic, on 16 signal features plus the current reading and the time gap.</li>
+      <li style="--m:100%"><b>Predict</b>A script loads the saved models and predicts the next reading for a new session.</li>
+    </ol></div>
+</section>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">How well it does</h2>
+  <div><p>On a held-out fifth of the pairs, the systolic model missed by 8.5 mmHg on average and the diastolic model by 5.1 mmHg. The predictions bunch towards the middle, so the model explains little of the spread: R² was 0.13 for systolic and 0.01 for diastolic.</p></div>
+</section>
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/bp-scatter.webp" width="1400" height="720" alt="Predicted against actual next reading for 39 held-out sessions, systolic and diastolic; points spread widely around the line of perfect prediction" loading="lazy"></button></div>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">Against simple guesses</h2>
+  <div><p>A single split can be lucky, so I repeated it 50 times and compared the model with two guesses that need no model: repeat the current reading, or always guess the average. The model was about 1 to 2 mmHg better than either.</p></div>
+</section>
+<div class="poster"><button class="shot" type="button" data-view><img src="../media/bp-baselines.webp" width="1400" height="640" alt="Average miss over 50 random splits: systolic 9.3 mmHg for the model, 11.1 for repeating the current reading, 10.5 for the average; diastolic 5.8, 7.3 and 6.5" loading="lazy"></button></div>
+
+<section class="part">
+  <h2 style="font-size:clamp(1.9rem,3.2vw,3rem)">What it can’t claim</h2>
+  <div><p>Eleven people is a small sample, and the random split puts sessions from the same person on both sides, so the error for someone new would likely be higher. Splitting by person and adding more people would be the next step. It is a modelling exercise, not a medical device.</p></div>
+</section>
+</main>
+
+<a class="next" href="afterclass.html">Next project<span class="big">AfterClass</span></a>
+<div class="end2"><a href="../index.html">Home</a><a href="mailto:haroonbangash98@gmail.com">Email me</a><a href="https://www.linkedin.com/in/haroonbangash/">LinkedIn</a><a href="https://github.com/HaroonBangash">GitHub</a></div>
+<script>window.EXAMPLES=[]</script><script src="../assets/viz.js"></script>
+</body></html>
