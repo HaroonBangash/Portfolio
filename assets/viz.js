@@ -158,7 +158,47 @@
       tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
       panes.forEach((p, k) => { p.hidden = k !== i; });
       if (focus) tabs[i].focus();
+      place();
+      if (seen) play(panes[i]);
     };
+    // the words in motion (styles in site.css): split each heading into letters and each line into words, then replay
+    // a track's text by taking its class off and putting it back
+    const split = (el, letters) => {
+      let i = 0;
+      const walk = n => [...n.childNodes].forEach(c => {
+        if (c.nodeType === 1) return walk(c);
+        if (c.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) return frag.append(w);
+          const s = document.createElement("span");
+          if (letters) { s.className = "ap-lw"; [...w].forEach(ch => { const l = document.createElement("span"); l.className = "ap-l"; l.textContent = ch; l.style.setProperty("--i", i++); s.append(l); }); }
+          else { s.className = "ap-w"; s.textContent = w; s.style.setProperty("--i", i++); }
+          frag.append(s);
+        });
+        c.replaceWith(frag);
+      });
+      if (letters) { el.setAttribute("aria-label", el.textContent.trim()); walk(el); [...el.children].forEach(k => k.setAttribute("aria-hidden", "true")); }
+      else walk(el);
+    };
+    const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    const play = p => { p.style.removeProperty("--bd"); restart(p, "ap-on"); };
+    let seen = false;
+    const pill = document.createElement("i"); pill.className = "ap-pill"; pill.setAttribute("aria-hidden", "true");
+    ap.querySelector(".ap-tabs").prepend(pill); ap.querySelector(".ap-tabs").classList.add("has-pill");
+    const place = () => { const t = tabs.find(t => t.getAttribute("aria-selected") === "true"); if (t) { pill.style.width = t.offsetWidth + "px"; pill.style.transform = `translateX(${t.offsetLeft}px)`; } };
+    addEventListener("resize", place); document.fonts && document.fonts.ready.then(place);
+    panes.forEach(p => {
+      p.querySelectorAll("h2").forEach(h => split(h, true));
+      p.querySelectorAll(".ap-sub, .ap-body p").forEach(e => split(e, false));
+      p.querySelectorAll("details").forEach((d, k) => {
+        d.style.setProperty("--k", k); if (d.open) d.classList.add("ap-go");
+        d.querySelectorAll(".ap-chips li").forEach((l, n) => l.style.setProperty("--i", n));
+        d.addEventListener("toggle", () => { if (d.open) { if (p.classList.contains("ap-on")) p.style.setProperty("--bd", "0s"); restart(d, "ap-go"); } });
+      });
+    });
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { seen = true; o.disconnect(); play(panes.find(p => !p.hidden)); } }, { threshold: .2 }).observe(ap.querySelector(".ap-card"));
     tabs.forEach((t, i) => {
       t.addEventListener("click", () => pick(i));
       t.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); } });

@@ -531,13 +531,16 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
    One dark card. Three tracks, picked with the tabs; in each, the steps open one at a time.
    Without JavaScript the tabs are hidden and the three tracks show one under the other. */
 .ap{padding-top:clamp(2.2rem,4.6vw,4.2rem)}
-.ap-card{padding:clamp(.65rem,1.6vw,1.4rem);border-radius:clamp(24px,2.6vw,32px);background:radial-gradient(circle at 1px 1px,rgba(246,244,238,.07) 1px,transparent 1.5px) 0 0/18px 18px,var(--ink);color:var(--paper)}
+.ap-card{padding:clamp(.65rem,1.6vw,1.4rem);border-radius:clamp(24px,2.6vw,32px);background:var(--ink);color:var(--paper)}
 .ap-card :focus-visible{outline-color:var(--mint)}
-.ap-tabs{display:none;gap:.2rem;padding:.25rem;border-radius:14px;background:rgba(246,244,238,.07)}
+.ap-tabs{position:relative;display:none;gap:.2rem;padding:.25rem;border-radius:14px;background:rgba(246,244,238,.07)}
 .ap-js .ap-tabs{display:flex}
 .ap-tabs button{flex:1;min-width:0;padding:.62rem .3rem;border-radius:10px;font-size:.88rem;font-weight:600;line-height:1.2;color:rgba(246,244,238,.72);transition:background .25s,color .25s}
 .ap-tabs button:hover{color:var(--paper)}
 .ap-tabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
+/* with the script, one white pill slides to the picked tab */
+.ap-pill{position:absolute;top:.25rem;bottom:.25rem;left:0;width:0;border-radius:10px;background:var(--card);transition:transform .5s var(--ease),width .5s var(--ease)}
+.ap-tabs.has-pill button{position:relative;z-index:1}.ap-tabs.has-pill button[aria-selected=true]{background:none}
 .ap-pane{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.1rem clamp(1.5rem,4vw,4rem);align-items:start;padding:clamp(1.1rem,2.2vw,2rem) clamp(.35rem,1.4vw,1.2rem) 0}
 .ap-pane[hidden]{display:none}
 .ap-pane+.ap-pane{margin-top:1.5rem}
@@ -566,14 +569,30 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
 .ap-meta dd a{padding:.32rem 0;color:var(--paper);text-decoration-color:rgba(246,244,238,.42)}.ap-meta dd a:hover{color:var(--mint)}
 .ap-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:clamp(.7rem,1.6vw,1.4rem);padding:.92rem 1.4rem;border-radius:16px;background:var(--card);color:var(--ink);font-weight:600;line-height:1.2;text-decoration:none;transition:background .25s}
 .ap-cta:hover{background:var(--mint)}
-@media(prefers-reduced-motion:no-preference){.ap-steps details[open] .ap-body{animation:ap-in .4s var(--ease)}}
-@keyframes ap-in{from{opacity:0;transform:translateY(-5px)}}
+/* the words in motion: when a track comes into view or is picked, its heading sets itself letter by letter,
+   the lines arrive word by word and the steps rise in turn; opening a step plays its own text again.
+   assets/viz.js splits the text and sets the classes; without it, or with reduced motion, all of it simply shows */
+.ap-lw{display:inline-block;white-space:nowrap}.ap-l,.ap-w{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+  .ap-js .ap-pane:not(.ap-on) :is(.ap-l,.ap-w,.ap-steps details,.ap-chips li,.ap-meta){opacity:0}
+  .ap-on .ap-l{animation:ap-letter .75s var(--ease) calc(var(--i)*15ms) both}
+  .ap-on .ap-sub .ap-w{animation:ap-word .6s var(--ease) calc(.32s + var(--i)*24ms) both}
+  .ap-on .ap-steps details{animation:ap-rise .6s var(--ease) calc(.22s + var(--k)*65ms) both}
+  .ap-on details.ap-go .ap-body .ap-w{animation:ap-word .55s var(--ease) calc(var(--bd,.6s) + var(--i)*16ms) both}
+  .ap-on details.ap-go .ap-chips li{animation:ap-pop .5s var(--ease) calc(var(--bd,.6s) + .3s + var(--i)*50ms) both}
+  .ap-on details.ap-go .ap-meta{animation:ap-word .6s var(--ease) calc(var(--bd,.6s) + .5s) both}
+  .ap-on details.ap-go summary i{animation:ap-pop .5s var(--ease) var(--bd,.6s) both}
+}
+@keyframes ap-letter{from{opacity:0;transform:translateY(.55em) rotate(6deg);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ap-word{from{opacity:0;transform:translateY(.5em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ap-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ap-pop{from{opacity:0;transform:translateY(5px) scale(.86)}to{opacity:1;transform:none}}
 @media(max-width:900px){.ap-pane{grid-template-columns:minmax(0,1fr)}.ap-head{position:static}}
 @media(max-width:520px){.ap-tabs button{font-size:.82rem}.ap-body{padding-left:.95rem}}
 /* phones: the approach card, like the opening, is sized off the screen width and kept short */
 @media(max-width:767.98px){
   .ap-card{padding:2vw;border-radius:6vw}
-  .ap-tabs button{padding:2.4vw .5vw;border-radius:2.6vw;font-size:3.3vw}
+  .ap-tabs button,.ap-pill{border-radius:2.6vw}.ap-tabs button{padding:2.4vw .5vw;font-size:3.3vw}
   .ap-pane{gap:4vw;padding:5vw 3vw 0}
   .ap-pane h2{font-size:6.6vw;line-height:1.08}
   .ap-sub{margin-top:2vw;font-size:3.5vw;line-height:1.42;text-align:left;-webkit-hyphens:manual;hyphens:manual}
