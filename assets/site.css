@@ -21,7 +21,7 @@
 }
 @view-transition{navigation:auto}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--paper);-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
 ::selection{background:var(--mint);color:var(--ink)}
 h1,h2,h3,.big{font-family:var(--show);font-weight:350;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
@@ -319,7 +319,7 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
 .hx-caret{position:absolute;top:.06em;bottom:.02em;width:2px;margin-left:-.02em;background:var(--sel);animation:hx-blink .9s steps(1) infinite}
 @keyframes hx-blink{50%{opacity:0}}
 .hx-role{display:flex;align-items:center;gap:.5rem;max-width:none;margin-top:.9rem;font-weight:600;font-size:1.1rem;color:var(--green)}
-.hx-role i{font-style:normal;font-size:.78em}
+.hx-role i{flex:none;display:block;width:.78em;height:.78em}.hx-role i svg{display:block;width:100%;height:100%;fill:currentColor}
 .hx-lede{margin-top:1.05rem;max-width:29.5rem;font-size:1rem;line-height:1.5;color:var(--ink-2)}
 .hx-cta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
 .hx-cta a{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.35rem;border-radius:14px;background:var(--paper-2);font-weight:600;font-size:.97rem;line-height:1.2;text-decoration:none;transition:background .25s,color .25s,transform .25s var(--ease)}
@@ -508,8 +508,19 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
   .hx-next span{position:relative;display:block;padding:.4rem .7rem;border-radius:7px;background:#3F63D6;color:#fff;font-size:.74rem;font-weight:600;line-height:1.2}
   .hx-anim .hx-next{opacity:0}
   .ap{padding-top:.2rem}
+  /* Every size in the opening is a share of the screen width, so each phone shows the same picture at its own scale,
+     and the words and the whole face fit on the first screen */
+  .hx{padding-top:calc(var(--navh) + 1rem)}
+  .hx-wrap>.hx-label{display:none}
+  .hx-copy{padding:4vw 4.6vw 4.2vw;border-radius:6vw}
+  .hx-name{font-size:7.4vw}
+  .hx-role{gap:1.6vw;margin-top:1.6vw;font-size:3.85vw}
+  .hx-lede{margin-top:2.2vw;font-size:3.4vw;line-height:1.38;text-align:left;-webkit-hyphens:manual;hyphens:manual}
+  .hx-cta{gap:2vw;margin-top:3vw}
+  .hx-cta a{gap:1.6vw;padding:2.6vw 4.2vw;border-radius:3.4vw;font-size:3.55vw}
+  .hx-slot{margin-top:2vw}
+  .hx-face{aspect-ratio:1/1}
 }
-@media(max-width:360px){.hx-copy{padding-inline:1.1rem}.hx-role{font-size:.95rem}.ap-tabs button{font-size:.76rem}}
 @media(max-width:640px){
   .hx{padding-inline:var(--pad)}.hx-frame{border-radius:22px}.hx-anim.hx-r .hx-frame{border-radius:22px}
   .hx-tag{height:2rem;padding:0 .75rem;border-radius:10px;font-size:.9rem}.hx-tag.ic{width:2.35rem;height:2.35rem}.hx-tag.ic svg{width:1.3rem;height:1.3rem}
@@ -524,41 +535,63 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
 .ap-card :focus-visible{outline-color:var(--mint)}
 .ap-tabs{display:none;gap:.2rem;padding:.25rem;border-radius:14px;background:rgba(246,244,238,.07)}
 .ap-js .ap-tabs{display:flex}
-.ap-tabs button{flex:1;min-width:0;padding:.72rem .3rem;border-radius:10px;font-size:.88rem;font-weight:600;line-height:1.2;color:rgba(246,244,238,.72);transition:background .25s,color .25s}
+.ap-tabs button{flex:1;min-width:0;padding:.62rem .3rem;border-radius:10px;font-size:.88rem;font-weight:600;line-height:1.2;color:rgba(246,244,238,.72);transition:background .25s,color .25s}
 .ap-tabs button:hover{color:var(--paper)}
 .ap-tabs button[aria-selected=true]{background:var(--card);color:var(--ink)}
-.ap-pane{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.3rem clamp(1.5rem,4vw,4rem);align-items:start;padding:clamp(1.3rem,2.6vw,2.4rem) clamp(.35rem,1.4vw,1.2rem) 0}
+.ap-pane{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.1rem clamp(1.5rem,4vw,4rem);align-items:start;padding:clamp(1.1rem,2.2vw,2rem) clamp(.35rem,1.4vw,1.2rem) 0}
 .ap-pane[hidden]{display:none}
 .ap-pane+.ap-pane{margin-top:1.5rem}
 .ap-head{position:sticky;top:6rem}
-.ap-pane h2{font-size:clamp(1.95rem,3.5vw,3.1rem);line-height:1.06}
+.ap-pane h2{font-size:clamp(1.75rem,3vw,2.65rem);line-height:1.06}
 .ap-pane h2 em{color:var(--mint)}
-.ap-sub{margin-top:.8rem;font-size:1rem;line-height:1.5;color:rgba(246,244,238,.68)}
+.ap-sub{margin-top:.7rem;font-size:.95rem;line-height:1.5;color:rgba(246,244,238,.68)}
 .ap-steps{display:grid;gap:.4rem;margin-inline:calc(-1*clamp(.35rem,1.4vw,1.2rem) + .1rem)}
 .ap-steps details{border-radius:16px;background:rgba(246,244,238,.06);transition:background .25s}
 .ap-steps details[open]{background:rgba(246,244,238,.105)}
-.ap-steps summary{display:flex;align-items:center;gap:.75rem;padding:.8rem .95rem .8rem .8rem;border-radius:16px;font-size:1.04rem;line-height:1.25;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.ap-steps summary{display:flex;align-items:center;gap:.75rem;padding:.68rem .9rem .68rem .75rem;border-radius:16px;font-size:.98rem;line-height:1.25;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .ap-steps summary::-webkit-details-marker{display:none}
 .ap-steps summary b{font-weight:600}
 .ap-steps summary i{flex:none;display:grid;place-items:center;width:2.1rem;height:1.75rem;border-radius:8px;background:rgba(246,244,238,.09);font:500 .76rem/1 var(--mono);color:rgba(246,244,238,.72);transition:background .25s,color .25s}
 .ap-steps details[open] summary i{background:var(--mint);color:var(--green-deep)}
 .ap-steps summary::after{content:"";flex:none;width:.45rem;height:.45rem;margin:0 .2rem .2rem auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;opacity:.6;transform:rotate(45deg);transition:transform .25s var(--ease)}
 .ap-steps details[open] summary::after{margin-bottom:-.2rem;transform:rotate(-135deg)}
-.ap-body{padding:.1rem 1rem 1rem 3.65rem}
-.ap-body p{font-size:.95rem;line-height:1.5;color:rgba(246,244,238,.84)}
-.ap-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem;padding:0;list-style:none}
-.ap-chips li{padding:.32rem .62rem;border-radius:8px;background:rgba(246,244,238,.06);box-shadow:inset 0 0 0 1px rgba(246,244,238,.11);font-size:.8rem;font-weight:500;line-height:1.3}
-.ap-meta{display:flex;flex-wrap:wrap;gap:.7rem 1.8rem;margin-top:.95rem;padding-top:.8rem;border-top:1px solid rgba(246,244,238,.12)}
+.ap-body{padding:0 1rem .9rem 3.55rem}
+.ap-body p{font-size:.91rem;line-height:1.48;color:rgba(246,244,238,.84)}
+.ap-chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem;padding:0;list-style:none}
+.ap-chips li{padding:.28rem .58rem;border-radius:8px;background:rgba(246,244,238,.06);box-shadow:inset 0 0 0 1px rgba(246,244,238,.11);font-size:.8rem;font-weight:500;line-height:1.3}
+.ap-meta{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:.8rem;padding-top:.7rem;border-top:1px solid rgba(246,244,238,.12)}
 .ap-meta dt{font-size:.74rem;line-height:1.3;color:rgba(246,244,238,.58)}
 .ap-meta dd{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .8rem;margin-top:.35rem;font-size:.84rem;font-weight:500;line-height:1.3}
 .ap-meta dd span{padding:.32rem .62rem;border-radius:8px;background:rgba(190,231,208,.15);color:var(--mint)}
 .ap-meta dd a{padding:.32rem 0;color:var(--paper);text-decoration-color:rgba(246,244,238,.42)}.ap-meta dd a:hover{color:var(--mint)}
-.ap-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:clamp(.7rem,1.6vw,1.4rem);padding:1.05rem 1.4rem;border-radius:16px;background:var(--card);color:var(--ink);font-weight:600;line-height:1.2;text-decoration:none;transition:background .25s}
+.ap-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:clamp(.7rem,1.6vw,1.4rem);padding:.92rem 1.4rem;border-radius:16px;background:var(--card);color:var(--ink);font-weight:600;line-height:1.2;text-decoration:none;transition:background .25s}
 .ap-cta:hover{background:var(--mint)}
 @media(prefers-reduced-motion:no-preference){.ap-steps details[open] .ap-body{animation:ap-in .4s var(--ease)}}
 @keyframes ap-in{from{opacity:0;transform:translateY(-5px)}}
 @media(max-width:900px){.ap-pane{grid-template-columns:minmax(0,1fr)}.ap-head{position:static}}
 @media(max-width:520px){.ap-tabs button{font-size:.82rem}.ap-body{padding-left:.95rem}}
+/* phones: the approach card, like the opening, is sized off the screen width and kept short */
+@media(max-width:767.98px){
+  .ap-card{padding:2vw;border-radius:6vw}
+  .ap-tabs button{padding:2.4vw .5vw;border-radius:2.6vw;font-size:3.3vw}
+  .ap-pane{gap:4vw;padding:5vw 3vw 0}
+  .ap-pane h2{font-size:6.6vw;line-height:1.08}
+  .ap-sub{margin-top:2vw;font-size:3.5vw;line-height:1.42;text-align:left;-webkit-hyphens:manual;hyphens:manual}
+  .ap-steps{gap:1.4vw;margin-inline:-1.4vw}
+  .ap-steps summary{gap:2.6vw;padding:2.6vw 3vw 2.6vw 2.6vw;border-radius:3.8vw;font-size:3.8vw}
+  .ap-steps details{border-radius:3.8vw}
+  .ap-steps summary i{width:7.6vw;height:6.2vw;border-radius:2vw;font-size:2.9vw}
+  .ap-body{padding:0 3.4vw 3.4vw}
+  .ap-body p{font-size:3.45vw;line-height:1.42;text-align:left;-webkit-hyphens:manual;hyphens:manual}
+  .ap-chips{gap:1.2vw;margin-top:2.6vw}
+  .ap-chips li{padding:1vw 2.2vw;border-radius:2vw;font-size:3vw}
+  .ap-meta{gap:2.4vw 6vw;margin-top:3vw;padding-top:2.6vw}
+  .ap-meta dt{font-size:2.8vw}
+  .ap-meta dd{gap:1vw 3vw;margin-top:1.2vw;font-size:3.15vw}
+  .ap-meta dd span,.ap-meta dd a{padding-block:1vw}
+  .ap-meta dd span{padding-inline:2.2vw}
+  .ap-cta{margin-top:2vw;padding:3.4vw 4vw;border-radius:3.8vw;font-size:3.7vw}
+}
 
 /* ------------------------------------------------------------------ closing block (home page)
    The name set as wide as the page with the intro's seven shapes dropped on it, then two cards:
