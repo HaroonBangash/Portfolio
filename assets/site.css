@@ -516,8 +516,8 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
   .hx-name{font-size:7.4vw}
   .hx-role{gap:1.6vw;margin-top:1.6vw;font-size:3.85vw}
   .hx-lede{margin-top:2.2vw;font-size:3.4vw;line-height:1.38;text-align:left;-webkit-hyphens:manual;hyphens:manual}
-  .hx-cta{gap:2vw;margin-top:3vw}
-  .hx-cta a{gap:1.6vw;padding:2.6vw 4.2vw;border-radius:3.4vw;font-size:3.55vw}
+  .hx-cta{gap:1.6vw;margin-top:3vw}
+  .hx-cta a{gap:1.3vw;padding:2.6vw 3.1vw;border-radius:3.4vw;font-size:3.4vw}
   .hx-slot{margin-top:2vw}
   .hx-face{aspect-ratio:1/1}
 }
@@ -636,6 +636,7 @@ dialog button:hover{background:var(--ink);color:var(--paper);border-color:var(--
 .ft-ic{flex:none;display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.5rem;background:var(--c,var(--ink));color:#fff}
 .ft-ic svg{width:1.06rem;height:1.06rem;fill:currentColor}.ft-ic svg.ln{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ft-n{flex:1;min-width:0;font-size:.95rem;font-weight:500;line-height:1.3}
+.ft-n small{margin-left:.35rem;font:400 .68rem/1 var(--mono);color:var(--ink-3)}
 .ft-b{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.32rem;min-width:6.2rem;height:1.75rem;padding:0 .8rem;border-radius:7px;background:rgba(23,25,21,.06);font:500 .78rem/1 var(--body);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
 .ft-b:hover{background:var(--ink);color:var(--paper)}
 .ft-b span{font-size:.72rem;transform:translateY(-.03em)}
